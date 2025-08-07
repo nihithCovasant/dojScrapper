@@ -1,0 +1,60 @@
+site:
+  name: "DOJ Corporate Enforcement Actions"
+  source_url: "https://www.justice.gov/criminal/criminal-fraud/corporate-enforcement-actions"
+  crawl_category: "alphabetical"
+  crawl_depth: 5
+
+selectors:
+  # Case links from the main listing page - updated to capture both URL patterns
+  case_links: "a[href*='/criminal/fraud/fcpa/cases/'], a[href*='/criminal-fraud/fcpa/cases/']"
+  
+  # Case page specific selectors
+  title: "h1.page-title, .page-title"
+  date: ".node-updated-date, .date-posted"
+  docket: ".docket-number, .court-docket"
+  component: ".node-component .field__item a, .component"
+  
+  # Main case content area
+  case_content: ".node-content.node-case, .case-content"
+  case_summary: ".field_body, .case-description"
+  
+  # Documents - only PDF links within case content
+  documents: ".field_body a[href*='.pdf'], .case-content a[href*='.pdf']"
+  
+  # Related cases - only actual case links, not navigation
+  related_cases: ".field_body a[href*='/criminal/fraud/fcpa/cases/'], .case-content a[href*='/criminal/fraud/fcpa/cases/'], .field_body a[href*='/criminal-fraud/fcpa/cases/'], .case-content a[href*='/criminal-fraud/fcpa/cases/']"
+  
+  # Filter out navigation and footer links
+  exclude_selectors:
+    - "header a"
+    - "footer a" 
+    - ".usa-nav a"
+    - ".menu a"
+    - ".breadcrumb a"
+    - ".social-share a"
+    - "a[href*='facebook.com']"
+    - "a[href*='twitter.com']"
+    - "a[href*='linkedin.com']"
+    - "a[href*='mailto:']"
+    - "a[href*='#']"
+
+metadata:
+  breadcrumb_path: ["Home", "Criminal Division", "Fraud Section", "Corporate Enforcement Actions"]
+  component: "Criminal Division"
+  
+  # Case-specific metadata extraction
+  case_patterns:
+    title_patterns:
+      - "United States v\\. ([^:]+)"
+      - "U\\.S\\. v\\. ([^:]+)" 
+      - "In re ([^,]+)"
+    docket_patterns:
+      - "Docket No\\. ([^,\\s]+)"
+      - "Docket ([^,\\s]+)"
+      - "Case No\\. ([^,\\s]+)"
+      - "(\\d{1,2}:\\d{2}-cr-\\d{5})"
+      - "(\\d{4}-cr-\\d{3,5})"
+    date_patterns:
+      - "filed on ([^,]+)"
+      - "(\\d{4}-\\d{2}-\\d{2})"
+      - "(\\w+ \\d{1,2}, \\d{4})" 

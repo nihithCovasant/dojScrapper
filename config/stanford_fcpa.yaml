@@ -1,0 +1,72 @@
+site:
+  name: "Stanford FCPA Clearinghouse"
+  source_url: "https://fcpa.stanford.edu/enforcement-actions.html"
+  crawl_category: "stanford_fcpa"
+  crawl_depth: 2
+
+extraction:
+  max_pages: 50
+  crawl_internally: true
+  follow_case_links: true
+  extract_case_details: true
+
+selectors:
+  # Table containing case data
+  case_table: "table, .table, [role='table']"
+  
+  # Case row selectors
+  case_rows: "tr, .case-row, [data-case-id]"
+  
+  # Case link selectors (links that lead to detailed case pages)
+  case_links: "a[href*='enforcement-action'], a[href*='case'], a[href*='id='], td a"
+  
+  # Case detail page selectors
+  case_title: "h1, .case-title, .title"
+  case_summary: ".case-summary, .summary, .case-description"
+  case_metadata: ".case-metadata, .metadata, .case-info"
+  
+  # Specific Stanford FCPA selectors
+  stanford_case_info: ".case-information"
+  stanford_defendants: ".defendants"
+  stanford_bribery: ".bribery"
+  stanford_resolution: ".resolution"
+  stanford_documents: ".documents"
+  stanford_related: ".related-enforcement-actions"
+  
+  # Navigation elements to exclude
+  exclude_selectors:
+    - "header"
+    - "footer"
+    - ".navigation"
+    - ".menu"
+    - ".breadcrumb"
+
+metadata:
+  site_type: "legal_database"
+  content_type: "enforcement_actions"
+  data_structure: "table_with_detail_pages"
+  
+  # Stanford FCPA specific patterns
+  case_patterns:
+    title_patterns:
+      - "In the Matter of ([^,]+)"
+      - "United States of America v\\. ([^,]+)"
+      - "Securities and Exchange Commission v\\. ([^,]+)"
+    date_patterns:
+      - "(\\d{2}/\\d{2}/\\d{4})"
+    agency_patterns:
+      - "U\\.S\\. Securities and Exchange Commission"
+      - "U\\.S\\. Department of Justice"
+
+processing:
+  extract_case_details: true
+  follow_case_links: true
+  extract_documents: true
+  extract_entities: true
+  generate_analytics: true
+
+output:
+  include_raw_html: false
+  include_structured_data: true
+  include_analytics: true
+  include_entities: true 

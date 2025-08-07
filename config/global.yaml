@@ -1,0 +1,38 @@
+# Global configuration for generic scraper
+global:
+  scraper_version: "2.0.0"
+  default_delay: 1.0  # seconds between requests
+  timeout: 30  # seconds
+  max_retries: 3
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(levelname)s - %(message)s"
+  file: "logs/scraper.log"
+  console: true
+
+output:
+  format: "json"
+  single_file: true
+  include_metadata: true
+  include_documents: true
+  include_related_cases: true
+
+pdf_processing:
+  extract_text: true
+  calculate_sha256: true
+  store_blob: true  # Enable Azure Blob Storage
+  ocr_enabled: false
+  max_file_size_mb: 50
+
+# Azure Blob Storage Configuration
+storage:
+  provider: "azure"
+  connection_string: "DefaultEndpointsProtocol=https;AccountName=YOUR_ACCOUNT_NAME;AccountKey=YOUR_ACCOUNT_KEY;EndpointSuffix=core.windows.net"
+  container_name: "doj-pdfs"
+  base_path: "pdfs"
+  access_tier: "Hot"  # Hot, Cool, or Archive
+  public_access: false
+  upload_retries: 3
+  upload_timeout: 60 

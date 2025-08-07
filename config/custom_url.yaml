@@ -1,0 +1,122 @@
+site:
+  name: "Universal Web Scraper"
+  source_url: "{USER_URL}"  # Dynamic placeholder
+  crawl_category: "universal"
+  crawl_depth: 3
+
+# Universal selectors that work on most websites
+selectors:
+  # Generic content selectors
+  main_content: "main, article, .content, .main, #content, #main"
+  headings: "h1, h2, h3, h4, h5, h6"
+  paragraphs: "p, .text, .description"
+  lists: "ul, ol, .list, .items"
+  tables: "table, .table, .data-table"
+  
+  # Generic link selectors
+  all_links: "a[href]"
+  document_links: "a[href*='.pdf'], a[href*='.doc'], a[href*='.docx'], a[href*='download']"
+  image_links: "img[src], a[href*='.jpg'], a[href*='.png'], a[href*='.gif']"
+  
+  # Social media specific
+  social_content: ".post, .tweet, .status, .update, .feed-item"
+  social_metadata: ".timestamp, .date, .time, .author, .user"
+  
+  # Academic/legal specific
+  academic_content: ".abstract, .summary, .case-study, .research"
+  legal_content: ".case, .docket, .filing, .document"
+  
+  # E-commerce specific
+  product_content: ".product, .item, .listing, .card"
+  product_metadata: ".price, .rating, .reviews, .availability"
+
+# Universal content patterns
+content_patterns:
+  # Text content patterns
+  titles: ["h1", "h2", ".title", ".headline", ".name"]
+  descriptions: ["p", ".description", ".summary", ".text"]
+  dates: [".date", ".time", ".timestamp", "time[datetime]"]
+  authors: [".author", ".byline", ".writer", ".contributor"]
+  
+  # Data patterns
+  numbers: ["\\$[\\d,]+", "\\d+\\.\\d+%", "\\d+\\s*(?:million|billion|thousand)"]
+  emails: ["[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}"]
+  phone_numbers: ["\\(?\\d{3}\\)?[\\s.-]?\\d{3}[\\s.-]?\\d{4}"]
+  urls: ["https?://[^\\s]+"]
+  
+  # Social media patterns
+  hashtags: ["#[a-zA-Z0-9_]+"]
+  mentions: ["@[a-zA-Z0-9_]+"]
+  likes: ["\\d+\\s*(?:like|likes)"]
+  shares: ["\\d+\\s*(?:share|shares|retweet)"]
+
+# Universal data extraction settings
+extraction:
+  # Content types to extract
+  extract_text: true
+  extract_tables: true
+  extract_lists: true
+  extract_images: true
+  extract_links: true
+  extract_metadata: true
+  
+  # Crawling settings
+  crawl_internally: true  # Enable internal crawling
+  max_pages: 20          # Maximum pages to crawl
+  max_depth: 3           # Maximum crawl depth
+  follow_same_domain: true  # Only follow links within same domain
+  respect_robots_txt: true  # Respect robots.txt
+  
+  # Interactive table settings
+  extract_entity_pages: true  # Extract entity pages from clickable table rows
+  max_entity_pages: 50        # Maximum entity pages to fetch per table
+  entity_page_timeout: 30     # Timeout for entity page requests
+  follow_entity_links: true   # Follow links found in entity pages
+  
+  # Text processing
+  clean_html: true
+  remove_scripts: true
+  remove_styles: true
+  remove_navigation: true
+  remove_footer: true
+  remove_ads: true
+  
+  # Data structure preferences
+  prefer_structured: true  # Prefer tables, lists over plain text
+  extract_entities: true   # Extract names, organizations, locations
+  extract_dates: true      # Extract and normalize dates
+  extract_numbers: true    # Extract financial data, statistics
+  
+  # Output format
+  include_raw_html: false
+  include_cleaned_text: true
+  include_structured_data: true
+  include_metadata: true
+
+# Universal metadata
+metadata:
+  site_type: "universal"  # Can be: social, academic, ecommerce, news, legal
+  content_type: "mixed"   # Can be: text, table, list, image, mixed
+  language: "auto"        # Auto-detect or specify
+  encoding: "auto"        # Auto-detect encoding
+  
+  # Breadcrumb path (will be auto-generated)
+  breadcrumb_path: ["Home"]
+  
+  # Component (will be auto-detected)
+  component: "Universal Content"
+  
+  # Case patterns (universal, not DOJ-specific)
+  case_patterns:
+    title_patterns:
+      - "([A-Z][^.!?]*[.!?])"  # Sentences starting with capital
+      - "([A-Z][a-z]+\\s+[A-Z][a-z]+)"  # Two capitalized words
+      - "(\\b[A-Z][a-z]+\\s+(?:v\\.|vs\\.|versus)\\s+[A-Z][a-z]+\\b)"  # Legal cases
+    date_patterns:
+      - "(\\d{4}-\\d{2}-\\d{2})"  # YYYY-MM-DD
+      - "(\\d{1,2}/\\d{1,2}/\\d{4})"  # MM/DD/YYYY
+      - "(\\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\s+\\d{1,2},?\\s+\\d{4}\\b)"  # Month DD, YYYY
+    docket_patterns:
+      - "(Docket\\s+No\\.\\s+[A-Z0-9-]+)"
+      - "(Case\\s+No\\.\\s+[A-Z0-9-]+)"
+      - "(\\b[A-Z]{2,}-\\d{4}-[A-Z0-9]+\\b)"  # Generic case numbers 
